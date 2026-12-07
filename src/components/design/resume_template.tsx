@@ -231,9 +231,9 @@ export const ResumeContent: React.FC<ResumeTemplateProps> = ({ profile }) => {
       {/* Summary */}
       {basics?.about && (
         <Section title="Summary">
-          <p className="text-[11.5px] leading-[1.55] text-neutral-700">
-            {basics.about}
-          </p>
+          <div className="text-[11.5px] leading-[1.55] text-neutral-700">
+            <RichText text={basics.about} boldClassName="text-neutral-900" />
+          </div>
         </Section>
       )}
 

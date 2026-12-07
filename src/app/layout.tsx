@@ -18,6 +18,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { redirect } from "next/navigation";
 import { supabase } from "@/utils/supabase/supabase_service";
 import { UserProfile } from "@/lib/type";
+import { stripRichText } from "@/components/rich-text";
 import { Analytics } from "@vercel/analytics/react";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 
@@ -254,7 +255,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ? `${user.basics.name} · ${user.basics.label}`
     : user.basics.name;
   const displayDesc =
-    user.basics.about?.trim() ||
+    stripRichText(user.basics.about?.trim() ?? "") ||
     `${user.basics.name}${
       user.basics.label ? `, ${user.basics.label}` : ""
     }. Portfolio and resume, hosted on SnapCV.`;

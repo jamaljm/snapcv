@@ -4,6 +4,14 @@ All notable changes to SnapCV are documented here. This project follows
 [Semantic Versioning](https://semver.org/). Features land on `staging` and are
 released to production when `staging` is merged to `main`.
 
+## [2.16.1] — Bold in the About text
+
+### Fixed
+- The **About** text under your name now supports `**bold**` and bullet
+  points, like the other descriptions. Before, it showed the raw `**`
+  asterisks. The editor's About box gets the same **B** and **• List**
+  buttons. Search and social previews show the text without the `**` marks.
+
 ## [2.16.0] — Bold, bullet points and more project links
 
 ### Added
