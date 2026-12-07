@@ -1,5 +1,7 @@
 import React from "react";
 import { UserProfile } from "@/lib/type";
+import { RichText } from "@/components/rich-text";
+import { extraLinks, linkLabel } from "@/lib/project-links";
 
 type ResumeTemplateProps = {
   profile: UserProfile;
@@ -76,7 +78,7 @@ const Bullets: React.FC<{ items?: string[] }> = ({ items }) => {
     <ul className="list-disc pl-[1.15em] mt-1.5 space-y-[3px] text-[11.5px] leading-[1.5] text-neutral-700 marker:text-neutral-400">
       {list.map((item, idx) => (
         <li key={idx} className="pl-[2px]">
-          {item}
+          <RichText text={item} inline boldClassName="text-neutral-900" />
         </li>
       ))}
     </ul>
@@ -265,9 +267,9 @@ export const ResumeContent: React.FC<ResumeTemplateProps> = ({ profile }) => {
                   </p>
                 ) : null}
                 {job.summary && (
-                  <p className="mt-1 text-[11.5px] leading-[1.5] text-neutral-700">
-                    {job.summary}
-                  </p>
+                  <div className="mt-1 text-[11.5px] leading-[1.5] text-neutral-700">
+                    <RichText text={job.summary} boldClassName="text-neutral-900" />
+                  </div>
                 )}
                 <Bullets items={job.highlights} />
               </div>
@@ -302,13 +304,24 @@ export const ResumeContent: React.FC<ResumeTemplateProps> = ({ profile }) => {
                           <LinkOut href={project.source}>Source ↗</LinkOut>
                         </>
                       )}
+                      {extraLinks(project).map((link, i) => (
+                        <React.Fragment key={`projectResumeLink-${i}`}>
+                          {"  "}
+                          <LinkOut href={link.url}>
+                            {linkLabel(link)} ↗
+                          </LinkOut>
+                        </React.Fragment>
+                      ))}
                     </h3>
                     {project.duration && <Meta>{project.duration}</Meta>}
                   </div>
                   {project.description && (
-                    <p className="mt-0.5 text-[11.5px] leading-[1.5] text-neutral-700">
-                      {project.description}
-                    </p>
+                    <div className="mt-0.5 text-[11.5px] leading-[1.5] text-neutral-700">
+                      <RichText
+                        text={project.description}
+                        boldClassName="text-neutral-900"
+                      />
+                    </div>
                   )}
                   {tech.length > 0 && (
                     <p className="mt-1 text-[10.5px] leading-snug text-neutral-500">
@@ -446,9 +459,9 @@ export const ResumeContent: React.FC<ResumeTemplateProps> = ({ profile }) => {
                   {award.date && <Meta>{award.date}</Meta>}
                 </div>
                 {award.summary && (
-                  <p className="text-[11.5px] leading-[1.5] text-neutral-600">
-                    {award.summary}
-                  </p>
+                  <div className="text-[11.5px] leading-[1.5] text-neutral-600">
+                    <RichText text={award.summary} boldClassName="text-neutral-900" />
+                  </div>
                 )}
               </div>
             ))}

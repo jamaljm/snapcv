@@ -30,6 +30,7 @@ import {
   UserProfile,
   IndexedUploadStatus,
   PhotoTypes,
+  ProjectLink,
   reservedWords,
   UserMetaData,
 } from "@/lib/type";
@@ -44,6 +45,7 @@ import { tailwindColors } from "@/lib/utils";
 import { initialUserState } from "@/lib/utils";
 import ResumeTemplate from "../ResumeTemplate";
 import { SortableList, SortableItem, GripIcon } from "./Sortable";
+import { RichTextarea } from "./RichTextarea";
 
 const initialUploadStatus: IndexedUploadStatus = {
   "profilePhoto-0": "idle",
@@ -775,6 +777,47 @@ export default function Home() {
     });
     markAsEdited();
   };
+
+  // Extra project links (Play Store, App Store, demo...). `links` is optional
+  // on stored profiles, so always fall back to an empty array.
+  const updateProjectLinks = (
+    projectIndex: number,
+    update: (links: ProjectLink[]) => ProjectLink[]
+  ) => {
+    setUser((prevUser) => ({
+      ...prevUser,
+      projects: {
+        ...prevUser.projects,
+        projects: prevUser.projects.projects.map((proj, idx) =>
+          idx === projectIndex
+            ? { ...proj, links: update([...(proj.links ?? [])]) }
+            : proj
+        ),
+      },
+    }));
+    markAsEdited();
+  };
+
+  const addProjectLink = (projectIndex: number) =>
+    updateProjectLinks(projectIndex, (links) => [
+      ...links,
+      { label: "", url: "" },
+    ]);
+
+  const editProjectLink = (
+    projectIndex: number,
+    linkIndex: number,
+    field: keyof ProjectLink,
+    value: string
+  ) =>
+    updateProjectLinks(projectIndex, (links) =>
+      links.map((l, i) => (i === linkIndex ? { ...l, [field]: value } : l))
+    );
+
+  const removeProjectLink = (projectIndex: number, linkIndex: number) =>
+    updateProjectLinks(projectIndex, (links) =>
+      links.filter((_, i) => i !== linkIndex)
+    );
 
   const addHackathons = () => {
     setUser((prevUser) => {
@@ -1698,23 +1741,11 @@ export default function Home() {
                   </div>
                   <div className="flex sm:flex-row flex-col gap-2 sm:gap-0 w-full justify-between text-sm items-start">
                     <p className="pt-.05">Summary</p>
-                    <Textarea
-                      variant="bordered"
-                      labelPlacement="outside"
-                      placeholder="Enter your description"
+                    <RichTextarea
                       value={experience.summary}
-                      className="max-w-xs text-gray-600"
-                      onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                        handleInputChange(
-                          "work",
-                          index,
-                          "summary",
-                          e.target.value
-                        )
+                      onValueChange={(v) =>
+                        handleInputChange("work", index, "summary", v)
                       }
-                      classNames={{
-                        inputWrapper: "border-1 shadow-none",
-                      }}
                     />
                   </div>
                   <div className="flex sm:flex-row flex-col gap-2 sm:gap-0 w-full justify-between text-sm items-start">
@@ -2136,23 +2167,11 @@ export default function Home() {
                   </div>
                   <div className="flex sm:flex-row flex-col gap-2 sm:gap-0 w-full justify-between text-sm items-start">
                     <p className="pt-.05">Description</p>
-                    <Textarea
-                      variant="bordered"
-                      labelPlacement="outside"
-                      placeholder="Enter your description"
+                    <RichTextarea
                       value={project.description}
-                      onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                        handleInputChange(
-                          "projects.projects",
-                          index,
-                          "description",
-                          e.target.value
-                        )
+                      onValueChange={(v) =>
+                        handleInputChange("projects.projects", index, "description", v)
                       }
-                      className="max-w-xs text-gray-600"
-                      classNames={{
-                        inputWrapper: "border-1 shadow-none",
-                      }}
                     />
                   </div>
                   <div className="flex sm:flex-row flex-col gap-2 sm:gap-0 w-full justify-between text-sm items-start">
@@ -2278,6 +2297,76 @@ export default function Home() {
                         inputWrapper: "border-1 shadow-none",
                       }}
                     />
+                  </div>
+                  <div className="flex sm:flex-row flex-col gap-2 sm:gap-0 w-full justify-between text-sm items-start">
+                    <p className="pt-.05">More links</p>
+                    <div className="flex max-w-xs w-full flex-col gap-2">
+                      {(project.links ?? []).map((link, linkIndex) => (
+                        <div
+                          key={`projectLinkEdit-${index}-${linkIndex}`}
+                          className="flex w-full gap-2 items-center"
+                        >
+                          <Input
+                            type="text"
+                            variant="bordered"
+                            placeholder="Play Store"
+                            value={link.label}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                              editProjectLink(
+                                index,
+                                linkIndex,
+                                "label",
+                                e.target.value
+                              )
+                            }
+                            className="w-28 shrink-0 text-gray-600"
+                            classNames={{
+                              inputWrapper: "border-1 shadow-none",
+                            }}
+                          />
+                          <Input
+                            type="text"
+                            variant="bordered"
+                            placeholder="https://..."
+                            value={link.url}
+                            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                              editProjectLink(
+                                index,
+                                linkIndex,
+                                "url",
+                                e.target.value
+                              )
+                            }
+                            className="flex-1 text-gray-600"
+                            classNames={{
+                              inputWrapper: "border-1 shadow-none",
+                            }}
+                          />
+                          <Button
+                            isIconOnly
+                            size="sm"
+                            variant="light"
+                            aria-label="Remove link"
+                            onClick={() => removeProjectLink(index, linkIndex)}
+                            className="min-w-8 text-gray-500"
+                          >
+                            ✕
+                          </Button>
+                        </div>
+                      ))}
+                      <Button
+                        size="sm"
+                        variant="bordered"
+                        onClick={() => addProjectLink(index)}
+                        className="w-fit border-1 text-xs"
+                      >
+                        + Add link
+                      </Button>
+                      <p className="text-[11px] text-gray-400">
+                        App Store, Play Store, demo, docs... Leave the name
+                        empty and we pick one from the URL.
+                      </p>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -2492,23 +2581,11 @@ export default function Home() {
                   </div>
                   <div className="flex sm:flex-row flex-col gap-2 sm:gap-0 w-full justify-between text-sm items-start">
                     <p className="pt-0.5">Description</p>
-                    <Textarea
-                      variant="bordered"
-                      labelPlacement="outside"
-                      placeholder="Enter your description"
+                    <RichTextarea
                       value={hackathon.description}
-                      onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                        handleInputChange(
-                          "hackathons.hackathons",
-                          index,
-                          "description",
-                          e.target.value
-                        )
+                      onValueChange={(v) =>
+                        handleInputChange("hackathons.hackathons", index, "description", v)
                       }
-                      className="max-w-xs text-gray-600"
-                      classNames={{
-                        inputWrapper: "border-1 shadow-none",
-                      }}
                     />
                   </div>
                   <div className="flex sm:flex-row flex-col gap-2 sm:gap-0 w-full justify-between text-sm items-start">
@@ -2653,21 +2730,11 @@ export default function Home() {
                   </div>
                   <div className="flex sm:flex-row flex-col gap-2 sm:gap-0 w-full justify-between text-sm items-start">
                     <p className="pt-.05">Summary</p>
-                    <Textarea
-                      variant="bordered"
+                    <RichTextarea
                       value={award.summary}
-                      onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                        handleInputChange(
-                          "awards",
-                          index,
-                          "summary",
-                          e.target.value
-                        )
+                      onValueChange={(v) =>
+                        handleInputChange("awards", index, "summary", v)
                       }
-                      className="max-w-xs text-gray-600"
-                      classNames={{
-                        inputWrapper: "border-1 shadow-none",
-                      }}
                     />
                   </div>
                 </div>

@@ -2,6 +2,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { HackathonDetail } from "@/lib/type";
+import { RichText } from "@/components/rich-text";
 
 export function HackathonCard({
   title,
@@ -29,9 +30,9 @@ export function HackathonCard({
           <p className="text-sm text-muted-foreground">{location}</p>
         )}
         {description && (
-          <span className="prose dark:prose-invert text-xs text-muted-foreground">
-            {description}
-          </span>
+          <div className="prose dark:prose-invert text-xs text-muted-foreground">
+            <RichText text={description} />
+          </div>
         )}
         {win && (
           <Badge variant="secondary" className="w-fit rounded-full font-semibold">

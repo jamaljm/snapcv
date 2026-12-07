@@ -1,5 +1,25 @@
 import { UserProfile } from "@/lib/type";
 
+// **bold** -> \\textbf{bold}; "- item" lines -> bullet on its own line.
+// Text using neither is left untouched.
+const BULLET_LINE = /^\s*[-*•]\s+/;
+const tb = (text?: string, inline = false): string => {
+  const bolded = (text ?? "").replace(
+    /\*\*(?=\S)([\s\S]*?\S)\*\*/g,
+    "\\textbf{$1}"
+  );
+  if (inline) return bolded;
+  const lines = bolded.split(/\r?\n/);
+  if (!lines.some((l) => BULLET_LINE.test(l))) return bolded;
+  return lines
+    .map((l, i) =>
+      BULLET_LINE.test(l)
+        ? `${i > 0 ? "\\newline " : ""}\\textbullet\\ ${l.replace(BULLET_LINE, "")}`
+        : l
+    )
+    .join("\n");
+};
+
 export const latexTemplate = (user: UserProfile): string => {
   return `
     \\documentclass[11pt,a4paper]{article}
@@ -77,10 +97,10 @@ export const latexTemplate = (user: UserProfile): string => {
           work.endDate
         }}\\\\
       {\\itshape ${work.name}, ${work.location}}\\\\
-      {\\small ${work.summary}}
+      {\\small ${tb(work.summary)}}
       \\begin{itemize}[leftmargin=*,nosep,noitemsep]
         ${work.highlights
-          .map((highlight) => `\\item {\\small ${highlight}}`)
+          .map((highlight) => `\\item {\\small ${tb(highlight, true)}}`)
           .join("\n")}
       \\end{itemize}
     `
@@ -118,12 +138,12 @@ export const latexTemplate = (user: UserProfile): string => {
       .map(
         (project) => `
       {\\bfseries ${project.title}}\\\\
-      {\\small ${project.description}}\\\\
+      {\\small ${tb(project.description)}}\\\\
       {\\small \\textbf{Duration:} ${project.duration}}\\\\
       {\\small \\textbf{Technologies:} ${project.technologies.join(", ")}}
       \\begin{itemize}[leftmargin=*,nosep,noitemsep]
         ${project.highlights
-          .map((highlight) => `\\item {\\small ${highlight}}`)
+          .map((highlight) => `\\item {\\small ${tb(highlight, true)}}`)
           .join("\n")}
       \\end{itemize}
     `
@@ -179,7 +199,7 @@ export const latexTemplate = (user: UserProfile): string => {
           .map(
             (award) => `
           \\item {\\bfseries ${award.title}} - {\\small ${award.awarder} (${award.date})}
-          \\\\{\\small ${award.summary}}
+          \\\\{\\small ${tb(award.summary)}}
         `
           )
           .join("\n")}
