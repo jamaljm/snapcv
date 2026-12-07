@@ -1328,20 +1328,11 @@ export default function Home() {
             </div>
             <div className="flex sm:flex-row flex-col gap-2 sm:gap-0 w-full justify-between text-sm items-start">
               <p className="pt-.05">About</p>
-              <Textarea
-                variant="bordered"
-                labelPlacement="outside"
-                placeholder="Enter your description"
+              <RichTextarea
                 value={user.basics.about}
-                onChange={(e) =>
-                  handleInputChange("basics.about", -1, "", e.target.value)
+                onValueChange={(v) =>
+                  handleInputChange("basics.about", -1, "", v)
                 }
-                name="about"
-                defaultValue="NextUI is a React UI library that provides a set of accessible, reusable, and beautiful components."
-                className="max-w-xs text-gray-600"
-                classNames={{
-                  inputWrapper: "border-1 shadow-none",
-                }}
               />
             </div>
             <div className="flex sm:flex-row flex-col gap-2 sm:gap-0 w-full justify-between text-sm items-start">

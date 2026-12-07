@@ -1,4 +1,5 @@
 import type { UserProfile } from "@/lib/type";
+import { stripRichText } from "@/components/rich-text";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
@@ -81,7 +82,7 @@ export function generateJsonLd(user: UserProfile) {
     name: user.basics.name,
     url: canonical,
     image: user.basics.avatarUrl || undefined,
-    description: user.basics.about || undefined,
+    description: stripRichText(user.basics.about ?? "") || undefined,
     jobTitle: user.basics.label || user.work?.[0]?.position || undefined,
     email: user.basics.email ? `mailto:${user.basics.email}` : undefined,
     address: user.basics.location?.city

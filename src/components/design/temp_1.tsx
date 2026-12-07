@@ -11,6 +11,7 @@ import { tailwindColors100 } from "@/lib/utils";
 import { AwardCard } from "@/components/award-card";
 import MadeWithSnapcv from "@/components/MadeWithSnapcv";
 import GithubActivity from "@/components/design/github-activity";
+import { RichText } from "@/components/rich-text";
 
 const socialMediaImages: { [key: string]: string } = {
   GitHub: "/icon/github.png",
@@ -75,7 +76,9 @@ export default function page({ user }: { user: UserProfile }) {
           <section className="flex z-50 flex-col gap-4 px-6">
             <div className=" ">
               <h2 className="font-medium text-base">{user.basics.label}</h2>
-              <p className="text-sm font-light mt-2">{user.basics.about}</p>
+              <div className="text-sm font-light mt-2">
+                <RichText text={user.basics.about} boldClassName="font-semibold" />
+              </div>
             </div>
             {user.basics.skills?.length > 0 && (
               <div>
