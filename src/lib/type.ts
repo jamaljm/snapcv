@@ -218,6 +218,12 @@ export type Work = {
   highlights: string[];
 };
 
+// An extra link on a project (Play Store, App Store, demo, docs...).
+export type ProjectLink = {
+  label: string;
+  url: string;
+};
+
 // Project details within the projects array
 export type ProjectDetail = {
   title: string;
@@ -228,6 +234,9 @@ export type ProjectDetail = {
   technologies: string[];
   highlights: string[];
   image: string;
+  // Optional extra links, shown after website/source. Backward compatible:
+  // older profiles don't have this field.
+  links?: ProjectLink[];
 };
 
 // Projects

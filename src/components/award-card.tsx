@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Badge } from "./ui/badge";
+import { RichText, hasBullets } from "./rich-text";
 
 interface AwardCardProps {
   title: string;
@@ -62,7 +63,15 @@ export function AwardCard({
         </div>
 
         {description && (
-          <p className="text-sm text-gray-600 line-clamp-2">{description}</p>
+          <div
+            className={
+              hasBullets(description)
+                ? "text-sm text-gray-600"
+                : "text-sm text-gray-600 line-clamp-2"
+            }
+          >
+            <RichText text={description} boldClassName="text-gray-900" />
+          </div>
         )}
 
         {url && (

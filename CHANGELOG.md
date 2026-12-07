@@ -4,6 +4,26 @@ All notable changes to SnapCV are documented here. This project follows
 [Semantic Versioning](https://semver.org/). Features land on `staging` and are
 released to production when `staging` is merged to `main`.
 
+## [2.16.0] — Bold, bullet points and more project links
+
+### Added
+- **Inline bold** in descriptions: wrap text in `**double asterisks**` to bold
+  it. Works in work experience, project, hackathon and award descriptions, and
+  in résumé bullets — on the portfolio, the résumé page and the LaTeX PDF. The
+  editor has a small **B** button (and Ctrl/⌘+B) that wraps the selected text.
+- **Bullet points** in descriptions: start a line with `- `, `* ` or `• ` and
+  it renders as a bullet (portfolio, résumé page and LaTeX PDF). The editor has
+  a **• List** button that toggles bullets on the selected lines.
+- **More links per project**: a new optional `links` list (`{ label, url }`)
+  for Play Store, App Store, demo, docs, etc., shown after Website / Source
+  Code. Play Store, App Store and GitHub URLs get their own icon, and an empty
+  label is filled in from the URL.
+
+### Compatibility
+- All are add-ons. Text without `**` or bullet lines renders exactly as before, `website` and
+  `source` are unchanged, and `links` is optional, so existing profiles need no
+  migration.
+
 ## [2.15.1] — Remove ASCII portrait from terminal card
 
 ### Changed
