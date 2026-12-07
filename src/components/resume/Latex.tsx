@@ -86,7 +86,7 @@ export const latexTemplate = (user: UserProfile): string => {
 
     % About
     \\vspace{0.5em}
-    {\\small ${user.basics.about}}
+    {\\small ${tb(user.basics.about)}}
     
     % Experience
     \\section*{Experience}
