@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
+import { RichText } from "@/components/rich-text";
 
 interface ResumeCardProps {
   logoUrl: string;
@@ -69,7 +70,7 @@ export const ResumeCard = ({
             </div>
           </CardHeader>
           <CardContent className="mt-2 text-xs/relaxed font-dmSans text-black/95 font-light text-gray-600 sm:text-sm/relaxed">
-            {description}
+            <RichText text={description} boldClassName="text-gray-900" />
           </CardContent>
         </div>
       </Card>

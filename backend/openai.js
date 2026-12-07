@@ -148,6 +148,8 @@ ${text}
               highlights: [""],
               image: "",
               source: "",
+              // Extra links beyond website/source, e.g. { label: "Play Store", url: "..." }
+              links: [],
             },
           ],
         },

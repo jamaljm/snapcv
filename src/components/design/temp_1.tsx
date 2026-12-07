@@ -185,6 +185,7 @@ export default function page({ user }: { user: UserProfile }) {
                         highlights={project.highlights}
                         website={project.website}
                         source={project.source}
+                        links={project.links}
                       />
                     ))}
                   </div>
